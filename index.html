@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <style>
+    html,
+    body {
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      /* Prevent scrollbars from floating elements */
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #faebf4;
+      font-family: Arial, sans-serif;
+      position: relative;
+    }
+
+    /* Container for all floating bakery items */
+    .floating-elements {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      /* Ignore clicks on background elements */
+      z-index: 0;
+      /* Keep behind the main box */
+    }
+
+    /* Individual floating item styling */
+    .bakery-item {
+      position: absolute;
+      font-size: 40px;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.15));
+      /* Add a bit of depth */
+      /* Combine two animations: one for up/down floating, one for slow rotation */
+      animation: floatUp 15s infinite linear, sway 8s infinite ease-in-out alternate;
+      opacity: 0.9;
+    }
+
+    /* Keyframes for vertical floating (from bottom to top and loop) */
+    @keyframes floatUp {
+      0% {
+        transform: translateY(110vh);
+      }
+
+      100% {
+        transform: translateY(-20vh);
+      }
+    }
+
+    /* Keyframes for swaying/rotating side to side */
+
+
+    .center-box {
+      background: #fffaf0;
+      padding: 40px 60px;
+      border-radius: 16px;
+      width: 420px;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+      z-index: 10;
+      /* Ensure box stays above floating elements */
+      position: relative;
+    }
+
+    .center-box h1,
+    .center-box p {
+      margin-bottom: 20px;
+    }
+
+    .center-box label {
+      display: block;
+      margin: 10px 0;
+      cursor: pointer;
+    }
+
+    .center-box input[type="radio"] {
+      /* Simple radio styling matching original */
+      margin-right: 8px;
+    }
+
+    .center-box button {
+      margin-top: 15px;
+      padding: 10px;
+      width: 100%;
+      border: none;
+      background: #e97aa9;
+      color: white;
+      font-size: 16px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .center-box button:hover {
+      background: #d86494;
+    }
+
+    .back-link {
+      display: block;
+      margin-bottom: 15px;
+      text-align: left;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Background container for floating images -->
+  <div class="floating-elements" id="floating-elements"></div>
+
+  <div class="center-box">
+    <p><strong>SIGN IN AS</strong></p>
+
+    <label>
+      <input type="radio" name="destination" onchange="redirectToPage('admin.html')">
+      Administrator
+    </label>
+
+    <label>
+      <input type="radio" name="destination" onchange="redirectToPage('customer.html')">
+      Customer
+    </label>
+  </div>
+
+  <script>
+    function redirectToPage(url) {
+      window.location.href = url;
+    }
+
+    // Array of emojis representing the bakery items (you can replace these with <img> tags)
+    const bakeryImages = ['🧁', '🍪', '🍰', '🥧', '🎂', '🍮', '🍩', '🥐', '🍥', '🍡', '🍭', '🍓'];
+    const floatingContainer = document.getElementById('floating-elements');
+    const numItems = 150; // Number of floating items on screen
+
+    for (let i = 0; i < numItems; i++) {
+      const el = document.createElement('div');
+      el.className = 'bakery-item';
+
+      // Randomly select an image/emoji
+      const randomImage = bakeryImages[Math.floor(Math.random() * bakeryImages.length)];
+      el.innerHTML = randomImage;
+
+      // Randomize start position, animation duration, and size
+      const startPosX = Math.random() * 100; // 0% to 100% of viewport width
+      const animationDurationFloat = 15 + Math.random() * 20; // 15s to 35s
+      const animationDurationSway = 4 + Math.random() * 6; // 4s to 10s
+      const delay = Math.random() * -30; // Negative delay to start animation immediately at mid-way
+      const scale = 0.8 + Math.random() * 0.7; // Random size from 0.8 to 1.5
+
+      el.style.left = `${startPosX}vw`;
+      el.style.animationDuration = `${animationDurationFloat}s, ${animationDurationSway}s`;
+      el.style.animationDelay = `${delay}s, ${delay}s`;
+      el.style.transform = `scale(${scale})`; // Base scale for variety
+
+      floatingContainer.appendChild(el);
+    }
+  </script>
+</body>
+
+</html>

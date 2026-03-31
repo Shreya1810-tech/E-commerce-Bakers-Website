@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Products</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background: #fff5f8;
+            /* Soft blush body background */
+            color: #5d4037;
+            /* Mocha brown */
+        }
+
+        .top-nav {
+            display: flex;
+            gap: 14px;
+            padding: 12px 20px;
+            background: #fff0f5;
+            border-radius: 10px;
+            width: fit-content;
+            margin-bottom: 24px;
+        }
+
+        .top-nav a {
+            text-decoration: none;
+            color: #d86494;
+            font-weight: bold;
+        }
+
+        .top-nav a:hover {
+            color: #b84d7a;
+        }
+    .add-btn {
+      margin-top: 8px;
+      padding: 6px 10px;
+      border: none;
+      background: #e97aa9;
+      color: white;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .add-btn:hover {
+      background: #d86494;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      background: #faebf4;
+    }
+    
+    .products-container {
+      padding: 20px;
+    }
+    .qty-stepper {
+      display: none;
+      /* hidden until item added */
+      align-items: center;
+      border: 2px solid #f8bbd0;
+      /* Soft pink border */
+      border-radius: 999px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .qty-stepper button {
+      background: transparent;
+      border: none;
+      color: #d81b60;
+      /* Cute deep pink */
+      font-size: 16px;
+      font-weight: bold;
+      width: 36px;
+      height: 36px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s;
+      flex-shrink: 0;
+    }
+
+    .qty-stepper button:hover {
+      background: rgba(248, 187, 208, 0.2);
+    }
+
+    .qty-stepper .qty-num {
+      min-width: 28px;
+      text-align: center;
+      font-weight: 700;
+      color: #5d4037;
+      /* Mocha brown */
+      font-size: 15px;
+      user-select: none;
+    }
+    .stepper {
+      margin-top: 8px;
+      display: inline-flex;
+      align-items: center;
+      background: #fdf2f7;
+      border: 1px solid #e97aa9;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .stepper-btn {
+      background: #e97aa9;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 16px;
+    }
+    .stepper-btn:hover {
+      background: #d86494;
+    }
+    .stepper-qty {
+      padding: 0 16px;
+      color: #5d4037;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+<nav class="global-nav">
+  <div class="nav-brand">Fradels Bakers</div>
+  <div class="nav-links">
+    <a href="home.html">Home</a>
+    <a href="products.html">Products</a>
+    <a href="contact.html">Contact</a>
+    <a href="aboutus.html">About Us</a>
+    <a href="cake-designer.html"> Design your own cake </a>
+    <a href="cart.html" class="nav-cart">Cart <span class="cart-badge" id="navCartCount">0</span></a>
+  </div>
+  <div class="nav-user">
+    <span id="navUsername">Hi, Guest</span>
+    <button class="logout-btn" onclick="logout()">Logout</button>
+  </div>
+</nav>
+
+<div class="products-container">
+  <div class="image-grid">
+    <div class="image-card">
+      <img src="brownie.jpg" alt="1/2kg Brownies">
+      <div class="image-info">
+        <h3>Assorted Brownies 1/2kg</h3>
+        <p>Filled with gooey choco-chips</p>
+        <p><b>Price: ₹400</b></p>
+        <div class="product-action" data-id="brownie" data-name="Assorted Brownies 1/2kg" data-price="400">
+          <button class="add-btn" onclick="addToCart('brownie', 'Assorted Brownies 1/2kg', 400)">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="image-card">
+      <img src="cookie.jpg" alt="1/2kg Cookies">
+      <div class="image-info">
+        <h3>Choco-chip cookies 1/2kg</h3>
+        <p>Filled with gooey center, hard on the outside</p>
+        <p><b>Price: ₹350</b></p>
+        <div class="product-action" data-id="cookie" data-name="Choco-chip cookies 1/2kg" data-price="350">
+          <button class="add-btn" onclick="addToCart('cookie', 'Choco-chip cookies 1/2kg', 350)">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="image-card">
+      <img src="oatmealcookies.jpg" alt="1/2kg Cookies">
+      <div class="image-info">
+        <h3>Oatmeal cookies 1/2kg</h3>
+        <p>Soft chewy oatmeal cookies filled with raisins</p>
+        <p><b>Price: ₹500</b></p>
+        <div class="product-action" data-id="cookie" data-name="Oatmeal cookies 1/2kg" data-price="500">
+          <button class="add-btn" onclick="addToCart('cookie', 'Oatmeal cookies 1/2kg', 500)">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="image-card">
+      <img src="biscoffcheesecake.jpg" alt="1/2kg Biscoff Cheesecake">
+      <div class="image-info">
+        <h3>Biscoff Cheesecake 1/2kg</h3>
+        <p>A layer of biscoff base, a thick creamy cheese layer, a layer of biscoff spread ganache</p>
+        <p><b>Price: ₹750</b></p>
+        <div class="product-action" data-id="cheesecake" data-name="Biscoff Cheesecake 1/2kg" data-price="750">
+          <button class="add-btn" onclick="addToCart('cheesecake', 'Biscoff Cheesecake 1/2kg', 750)">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="image-card">
+      <img src="chocolatecake.jpg" alt="1/2kg Chocolate Cake">
+      <div class="image-info">
+        <h3>Chocolate Cake 1/2kg</h3>
+        <p>Delicious 2-layered chocolate cake, with thick cream in between layer, topped with a decadent chocolate ganache!</p>
+        <p><b>Price: ₹600</b></p>
+        <div class="product-action" data-id="chocolatecake" data-name="chocolatecake 1/2kg" data-price="600">
+          <button class="add-btn" onclick="addToCart('cake', 'chocolatecake 1/2kg', 600)">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="image-card">
+      <img src="md.jpg" alt="Mango Donuts 6pcs">
+      <div class="image-info">
+        <h3>Mango Donuts 6pcs</h3>
+        <p>Soft and chewy donuts, with a delicious mango puree!</p>
+        <p><b>Price: ₹350</b></p>
+        <div class="product-action" data-id="donuts" data-name="Mango Donuts 6pcs" data-price="350">
+          <button class="add-btn" onclick="addToCart('donuts', 'Mango Donuts 6pcs', 350)">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="image-card">
+      <img src="spie.jpg" alt="Assorted Mini Pies 6pcs">
+      <div class="image-info">
+        <h3>Assorted Mini Pies 6pcs</h3>
+        <p>Filled with creamy center, topped with fresh fruits :) </p>
+        <p><b>Price: ₹280</b></p>
+        <div class="product-action" data-id="pies" data-name="Assorted Mini Pies 6pcs" data-price="280">
+          <button class="add-btn" onclick="addToCart('pies', 'Assorted Mini Pies 6pcs', 280)">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="image-card">
+      <img src="tiramisu.jpg" alt="Tiramisu 1/2kg">
+      <div class="image-info">
+        <h3>Tiramisu 1/2kg </h3>
+        <p>Fine balance of bitter and sweet~ </p>
+        <p><b>Price: ₹600</b></p>
+        <div class="product-action" data-id="tiramisu" data-name="Tiramisu 1/2kg" data-price="600">
+          <button class="add-btn" onclick="addToCart('tiramisu', 'Tiramisu 1/2kg', 600)">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="image-card">
+      <img src="redvelc.jpg" alt="Red Velvet Cake 1/2kg">
+      <div class="image-info">
+        <h3>Red Velvet Cake 1/2kg </h3>
+        <p>Lush red color on the outside, rich chocolate flavor inside!</p>
+        <p><b>Price: ₹320</b></p>
+        <div class="product-action" data-id="redvelvet" data-name="Red Velvet 1/2kg" data-price="320">
+          <button class="add-btn" onclick="addToCart('redvelvet', 'Red Velvet 1/2kg', 320)">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+<script>
+  function getCart() {
+    const data = localStorage.getItem("cart");
+    return data ? JSON.parse(data) : [];
+  }
+
+  function saveCart(cart) {
+    localStorage.setItem("cart", JSON.stringify(cart));
+  }
+
+  function updateQty(id, change, name, price) {
+    let cart = getCart();
+    const index = cart.findIndex(item => item.id === id);
+
+    if (index >= 0) {
+      cart[index].qty += change;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+    } else if (change > 0) {
+      cart.push({ id, name, price, qty: change });
+    }
+
+    saveCart(cart);
+    updateNav();
+    updateProductUI();
+  }
+
+  function addToCart(id, name, price) {
+    updateQty(id, 1, name, price);
+  }
+
+  function updateProductUI() {
+    let cart = getCart();
+    document.querySelectorAll('.product-action').forEach(container => {
+      const id = container.getAttribute('data-id');
+      const name = container.getAttribute('data-name');
+      const price = parseFloat(container.getAttribute('data-price'));
+      
+      const item = cart.find(i => i.id === id);
+      if (item && item.qty > 0) {
+        container.innerHTML = `
+          <div class="stepper">
+            <button class="stepper-btn" onclick="updateQty('${id}', -1, '${name}', ${price})">-</button>
+            <span class="stepper-qty">${item.qty}</span>
+            <button class="stepper-btn" onclick="updateQty('${id}', 1, '${name}', ${price})">+</button>
+          </div>
+        `;
+      } else {
+        container.innerHTML = `
+          <button class="add-btn" onclick="addToCart('${id}', '${name}', ${price})">Add to Cart</button>
+        `;
+      }
+    });
+  }
+
+  function updateNav() {
+    const cartData = localStorage.getItem("cart");
+    let cartCount = 0;
+    if (cartData) {
+      const cart = JSON.parse(cartData);
+      cartCount = cart.reduce((sum, item) => sum + item.qty, 0);
+    }
+    const navCartCount = document.getElementById("navCartCount");
+    if (navCartCount) navCartCount.innerText = cartCount;
+
+    const userData = localStorage.getItem("currentUser");
+    const navUsername = document.getElementById("navUsername");
+    if (userData && navUsername) {
+      const user = JSON.parse(userData);
+      navUsername.innerText = "Hi, " + user.username;
+    }
+  }
+
+  function logout() {
+    localStorage.removeItem("currentUser");
+    window.location.href = "index.html";
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    updateNav();
+    updateProductUI();
+  });
+</script>
+</div>
+</body>
+</html>

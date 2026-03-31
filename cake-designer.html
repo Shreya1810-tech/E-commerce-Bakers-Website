@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cake Designer</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background: #fff5f8;
+            /* Soft blush body background */
+            color: #5d4037;
+            /* Mocha brown */
+        }
+
+        .top-nav {
+            display: flex;
+            gap: 14px;
+            padding: 12px 20px;
+            background: #fff0f5;
+            border-radius: 10px;
+            width: fit-content;
+            margin-bottom: 24px;
+        }
+
+        .top-nav a {
+            text-decoration: none;
+            color: #d86494;
+            font-weight: bold;
+        }
+
+        .top-nav a:hover {
+            color: #b84d7a;
+        }
+
+        h1 {
+            margin-top: 0;
+            color: #d86494;
+        }
+
+        .paint-wrapper {
+            max-width: 980px;
+            background: #fffdfc;
+            border: 2px solid #f8bbd0;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 8px 18px rgba(248, 187, 208, 0.3);
+        }
+
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .toolbar label {
+            font-weight: 600;
+            color: #8d6e63;
+        }
+
+        .toolbar input[type="range"] {
+            vertical-align: middle;
+        }
+
+        .toolbar button {
+            border: none;
+            border-radius: 6px;
+            padding: 8px 12px;
+            cursor: pointer;
+            background: #f48fb1;
+            color: #fff;
+            font-weight: bold;
+        }
+
+        .toolbar button:hover {
+            background: #f06292;
+        }
+
+        #canvas {
+            border: 2px dashed #f8bbd0;
+            border-radius: 8px;
+            background: #ffffff;
+            cursor: crosshair;
+            display: block;
+        }
+
+        #status {
+            margin-top: 12px;
+            color: #8d6e63;
+        }
+    </style>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="global-nav">
+  <div class="nav-brand">Fradels Bakers</div>
+  <div class="nav-links">
+    <a href="home.html">Home</a>
+    <a href="products.html">Products</a>
+    <a href="contact.html">Contact</a>
+    <a href="aboutus.html">About Us</a>
+    <a href="cake-designer.html"> Design your own cake </a>
+    <a href="cart.html" class="nav-cart">Cart <span class="cart-badge" id="navCartCount">0</span></a>
+  </div>
+  <div class="nav-user">
+    <span id="navUsername">Hi, Guest</span>
+    <button class="logout-btn" onclick="logout()">Logout</button>
+  </div>
+</nav>
+    <h1>Cake Designer</h1>
+    <p>Use this mini paint board to draw your cake idea and submit it.</p>
+
+    <section class="paint-wrapper">
+        <div class="toolbar">
+            <label for="colorPicker">Color:</label>
+            <input id="colorPicker" type="color" value="#d86494">
+
+            <label for="brushSize">Brush size:</label>
+            <input id="brushSize" type="range" min="1" max="30" value="6">
+
+            <button id="penBtn" type="button">Pen</button>
+            <button id="eraserBtn" type="button">Eraser</button>
+            <button id="clearBtn" type="button">Clear</button>
+            <button id="submitBtn" type="button">Submit Drawing</button>
+        </div>
+
+        <canvas id="canvas" width="900" height="500"></canvas>
+        <p id="status">Draw your cake and click Submit Drawing.</p>
+    </section>
+
+    <script>
+        const canvas = document.getElementById("canvas");
+        const ctx = canvas.getContext("2d");
+        const colorPicker = document.getElementById("colorPicker");
+        const brushSize = document.getElementById("brushSize");
+        const penBtn = document.getElementById("penBtn");
+        const eraserBtn = document.getElementById("eraserBtn");
+        const clearBtn = document.getElementById("clearBtn");
+        const submitBtn = document.getElementById("submitBtn");
+        const statusText = document.getElementById("status");
+
+        let isDrawing = false;
+        let drawColor = colorPicker.value;
+        let lineWidth = Number(brushSize.value);
+        let isEraser = false;
+
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.strokeStyle = drawColor;
+        ctx.lineWidth = lineWidth;
+
+        function startDraw(event) {
+            isDrawing = true;
+            ctx.beginPath();
+            ctx.moveTo(event.offsetX, event.offsetY);
+        }
+
+        function draw(event) {
+            if (!isDrawing) return;
+            ctx.strokeStyle = isEraser ? "#ffffff" : drawColor;
+            ctx.lineWidth = lineWidth;
+            ctx.lineTo(event.offsetX, event.offsetY);
+            ctx.stroke();
+        }
+
+        function stopDraw() {
+            if (!isDrawing) return;
+            isDrawing = false;
+            ctx.closePath();
+        }
+
+        canvas.addEventListener("mousedown", startDraw);
+        canvas.addEventListener("mousemove", draw);
+        canvas.addEventListener("mouseup", stopDraw);
+        canvas.addEventListener("mouseleave", stopDraw);
+
+        colorPicker.addEventListener("input", () => {
+            drawColor = colorPicker.value;
+            if (!isEraser) {
+                statusText.innerText = "Pen color changed.";
+            }
+        });
+
+        brushSize.addEventListener("input", () => {
+            lineWidth = Number(brushSize.value);
+        });
+
+        penBtn.addEventListener("click", () => {
+            isEraser = false;
+            statusText.innerText = "Pen mode enabled.";
+        });
+
+        eraserBtn.addEventListener("click", () => {
+            isEraser = true;
+            statusText.innerText = "Eraser mode enabled.";
+        });
+
+        clearBtn.addEventListener("click", () => {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            statusText.innerText = "Canvas cleared.";
+        });
+
+        submitBtn.addEventListener("click", () => {
+            const drawing = canvas.toDataURL("image/png");
+            const submissions = JSON.parse(localStorage.getItem("cakeSubmissions") || "[]");
+            submissions.push({
+                submittedAt: new Date().toISOString(),
+                image: drawing
+            });
+            localStorage.setItem("cakeSubmissions", JSON.stringify(submissions));
+            statusText.innerText = "Cake drawing submitted successfully!";
+            alert("Your cake design has been submitted.");
+        });
+    </script>
+</body>
+</html>
